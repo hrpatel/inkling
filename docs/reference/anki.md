@@ -1,6 +1,6 @@
 # Anki reference
 
-Anki-specific detail carried over from an earlier handoff draft. The vision doc (`docs/vision.md`) holds the card HTML/CSS.
+Anki-specific detail. The vision doc (`docs/vision.md`) holds the card HTML/CSS.
 
 ## Anki note design
 

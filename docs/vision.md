@@ -1,4 +1,4 @@
-# Inkling — Project Vision and Implementation Handoff
+# Inkling — Project Vision
 
 ## 1. Project identity
 
@@ -176,7 +176,7 @@ Potential themes:
 
 The initial system should support the following concepts.
 
-These are logical concepts, not necessarily separate files or databases. Codex should challenge whether every concept needs its own note type.
+These are logical concepts, not necessarily separate files or databases. Challenge whether every concept needs its own note type.
 
 ### Ideas
 
@@ -318,7 +318,7 @@ Git should provide:
 
 Avoid storing private family discussion notes in a public repository.
 
-### AI and Codex — Exploration assistance
+### AI — Exploration assistance
 
 AI tools may eventually help:
 - Generate discussion prompts.
@@ -647,7 +647,7 @@ Inkling is successful when:
 9. It can grow beyond reading without requiring a redesign.
 10. It helps people explore ideas together rather than turning exploration into administrative work.
 
-## 12. Instructions for Codex
+## 12. Implementation guidance
 
 Treat this document as the project vision and implementation brief.
 
@@ -701,33 +701,3 @@ Once the design is approved:
 6. Identify improvements based on practical use.
 
 Do not implement future phases until the MVP has been validated.
-
----
-
-## 13. Initial Codex prompt
-
-> I want to build Inkling, a lightweight system for curiosity and exploration, initially focused on reading and discussing books with my children.
->
-> The project vision and implementation requirements are in this handoff document.
->
-> My existing Obsidian vault is the primary environment. It already uses a modified PARA approach, Daily Notes, People, Projects, and Areas.
->
-> Start by inspecting the existing vault and understanding its organization, templates, plugins, and workflows.
->
-> Do not modify anything yet.
->
-> I want you to propose the smallest practical MVP that fits naturally into my existing Obsidian setup.
->
-> Pay particular attention to:
-> - Preserving how ideas and interpretations evolve.
-> - Connecting discussions, questions, themes, and books.
-> - Keeping capture friction very low.
-> - Reusing native Obsidian features.
-> - Avoiding unnecessary note types, metadata, and plugins.
-> - Keeping Markdown as the canonical source of truth.
->
-> Challenge the proposed design if you see a simpler way to accomplish the goals.
->
-> Once we agree on the architecture, implement the reading MVP using *Harry Potter and the Chamber of Secrets* as the initial example.
->
-> Do not implement the broader AI or general-purpose exploration capabilities yet. Design with future expansion in mind, but let actual usage guide that expansion.
