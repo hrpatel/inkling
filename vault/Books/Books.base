@@ -1,0 +1,35 @@
+filters:
+  and:
+    - 'type == "book"'
+properties:
+  file.name:
+    displayName: Book
+  author:
+    displayName: Author
+  started:
+    displayName: Started
+  finished:
+    displayName: Finished
+  progress:
+    displayName: Chapter
+views:
+  - type: table
+    name: Reading
+    filters:
+      and:
+        - file.inFolder("Books")
+    order:
+      - file.name
+      - author
+      - started
+      - progress
+  - type: table
+    name: Finished
+    filters:
+      and:
+        - file.inFolder("Archive")
+    order:
+      - file.name
+      - author
+      - started
+      - finished
