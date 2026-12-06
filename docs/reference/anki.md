@@ -1,6 +1,6 @@
 # Anki reference
 
-Anki-specific detail. The vision doc (`docs/vision.md`) holds the card HTML/CSS.
+Anki-specific detail: note design, review methodology, and the existing card design. Preserve the card HTML/CSS exactly.
 
 ## Anki note design
 
@@ -87,3 +87,149 @@ These ratings are about the readiness of a discussion prompt to be revisited, no
 
 Avoid treating every chapter as requiring a card. Prioritize interesting ideas and moments.
 
+## Existing card design
+
+The user already has a preferred Anki discussion card template.
+
+Preserve its existing design and styling.
+
+### Front
+
+```html
+<div class="story-card">
+  <div class="badge">{{Book_Chapter}}</div>
+
+  {{#Scene_Image}}
+    <div class="scene-img">{{Scene_Image}}</div>
+  {{/Scene_Image}}
+
+  {{#Story_Spark}}
+    <div class="spark">📖 <em>Remember when...</em> {{Story_Spark}}</div>
+  {{/Story_Spark}}
+
+  <div class="question">{{Discussion_Question}}</div>
+</div>
+```
+
+### Back
+
+```html
+<div class="story-card">
+  <div class="badge">{{Book_Chapter}}</div>
+
+  <div class="question">{{Discussion_Question}}</div>
+
+  <hr class="divider">
+
+  {{#Clue_Or_Connection}}
+    <div class="clue-box">
+      <strong>💡 Clue / Story Connection:</strong><br>
+      {{Clue_Or_Connection}}
+    </div>
+  {{/Clue_Or_Connection}}
+
+  <div class="parent-tip">
+    ✨ <em>No right or wrong answers! Tap <strong>Good</strong> after chatting to revisit this thread later in the book.</em>
+  </div>
+</div>
+```
+
+### CSS
+
+```css
+.card {
+  font-family: "Trebuchet MS", "Comic Sans MS", sans-serif;
+  background-color: #fdfbf7;
+  color: #2d3748;
+  text-align: center;
+  padding: 20px;
+}
+
+.story-card {
+  max-width: 600px;
+  margin: 0 auto;
+  background: #ffffff;
+  border: 3px solid #fbd38d;
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.06);
+}
+
+.badge {
+  display: inline-block;
+  background-color: #fefcbf;
+  color: #975a16;
+  font-weight: bold;
+  font-size: 16px;
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 16px;
+}
+
+.scene-img img {
+  max-height: 220px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+
+.spark {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+  font-size: 18px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+
+.question {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1a202c;
+  line-height: 1.4;
+  margin: 10px 0;
+}
+
+.divider {
+  border: none;
+  border-top: 2px dashed #e2e8f0;
+  margin: 20px 0;
+}
+
+.clue-box {
+  background-color: #f0fff4;
+  border-left: 5px solid #48bb78;
+  color: #22543d;
+  font-size: 19px;
+  padding: 14px;
+  border-radius: 10px;
+  text-align: left;
+  line-height: 1.4;
+}
+
+.parent-tip {
+  margin-top: 18px;
+  font-size: 14px;
+  color: #718096;
+}
+```
+
+Suggested revisit intervals:
+- Immediately after reading.
+- Next reading session.
+- 3–4 days later.
+- One week later.
+- End of book.
+- One month later, where appropriate.
+
+Anki ratings represent how meaningfully the conversation was revisited, not a grade.
+
+Potential future integration:
+- Export selected questions from Obsidian to Anki.
+- Generate importable TSV or CSV.
+- Maintain stable identifiers.
+- Avoid duplicate imports.
+- Preserve Anki scheduling history when updating card content.
+
+Do not make Anki integration a prerequisite for the initial implementation.
