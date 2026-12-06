@@ -1,4 +1,8 @@
 ---
+type: book
+author: J.K. Rowling
+started:
+finished:
 progress: 13
 ---
 
