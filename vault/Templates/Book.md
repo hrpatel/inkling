@@ -8,13 +8,27 @@ progress: 0
 
 # {{title}}
 
-Where we are: chapter 0. Questions are in [[Books/{{title}}/Questions|Questions]], each marked with the chapter it is safe after. To record a discussion, see [[How to jot]].
+Where we are: chapter 0. To record a discussion, see [[How to jot]].
 
 ## Themes
 
-| Tag | Theme | What to notice |
+| Tag | Short | Theme | What to notice |
+|---|---|---|---|
+
+## Grid
+
+| Ch | Short | Short |
 |---|---|---|
 
 ## Questions
 
-See [[Books/{{title}}/Questions|Questions]]. The "Come back to these" list there tracks how thinking changes.
+### Theme `#tag`
+
+- Question not tied to a chapter
+- **Ch N** Question
+
+## Come back to these
+
+Ask these again every few chapters. Record each answer with the date.
+
+- 
