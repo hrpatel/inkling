@@ -3,12 +3,12 @@ type: book
 author: J.K. Rowling
 started:
 finished:
-progress: 13
+progress: 15
 ---
 
 # Chamber of Secrets
 
-Where we are: chapter 13. To record a discussion, see [[How to jot]].
+Where we are: chapter 15. To record a discussion, see [[How to jot]].
 
 ## Themes
 
@@ -38,6 +38,8 @@ Where we are: chapter 13. To record a discussion, see [[How to jot]].
 | 11 | ✓ | ✓ |  |  |  |  |
 | 12 | ✓ |  | ✓ |  | ✓ | ✓ |
 | 13 |  |  |  |  | ✓ | ✓ |
+| 14 |  | ✓ |  | ✓ |  | ✓ |
+| 15 |  |  | ✓ |  | ✓ | ✓ |
 
 ## Questions
 
@@ -56,24 +58,28 @@ Where we are: chapter 13. To record a discussion, see [[How to jot]].
 - **Ch 9** Filch is sure Harry hurt Mrs Norris because he was there. Is being in the wrong place enough to blame someone?
 - **Ch 10** Dobby has to punish himself. Is it fair how house-elves are treated? Why does nobody stop it?
 - **Ch 11** After the Duelling Club, students avoid Harry. Was that fair? What would you have done?
+- **Ch 14** Fudge sends Hagrid to Azkaban to be safe, without being sure he did anything. Is it fair to punish someone just to look like you're doing something?
 
 ### Courage `#courage`
 
 - **Ch 2** Dobby disobeys his family to warn Harry. Is that brave? Why would he risk it?
 - **Ch 5** Flying the car to Hogwarts: brave, or reckless? What's the difference?
 - **Ch 12** Brewing Polyjuice Potion breaks a lot of rules. When, if ever, is breaking a rule the right thing to do?
+- **Ch 15** Ron is terrified of spiders and follows them into the forest anyway. Is it braver to do something when you're scared of it?
 
 ### Power and freedom `#power`
 
 - **Ch 2** Dobby isn't free. What does being free actually mean?
 - **Ch 4** Lucius Malfoy uses money and influence. Does having power make someone responsible for others?
 - **Ch 10** Lockhart is famous and has won awards. Does being famous mean you're good at things? What have we seen him actually do?
+- **Ch 14** Lucius Malfoy gets the governors to suspend Dumbledore. Does having the power to do something make it right?
 
 ### Truth and manipulation `#truth`
 
 - **Ch 10** How do you know whether someone is telling the truth about themselves? Think about Lockhart's books.
 - **Ch 12** The trio were sure Malfoy was the Heir of Slytherin, and he wasn't. What does that teach about suspecting people?
 - **Ch 13** The diary showed Harry a memory. How sure are you about what Harry saw? What would make you more sure?
+- **Ch 15** Aragog says Hagrid never opened the Chamber. Do you believe him? What makes you trust or doubt what someone tells you?
 
 ### Friendship and loyalty `#friendship`
 
@@ -81,6 +87,9 @@ Where we are: chapter 13. To record a discussion, see [[How to jot]].
 - **Ch 7** Ron tried to curse Malfoy for Hermione and it backfired. Is loyalty still worth it when it goes wrong?
 - **Ch 12** Ron and Hermione stick with Harry when the school turns on him. What makes a good friend?
 - **Ch 13** After the diary, should they ask Hagrid directly? Why might they hesitate?
+- **Ch 14** Hermione is petrified, and Harry and Ron carry on without her. What does a friend bring that you notice most when they're gone?
+- **Ch 14** Dumbledore says he'll only truly leave the school when no one there is loyal to him. What do you think he means?
+- **Ch 15** Aragog is loyal to Hagrid but would still let his family eat Hagrid's friends. What kind of loyalty is that?
 
 ## Come back to these
 
@@ -90,3 +99,4 @@ Ask these again every few chapters. Record each answer with the date.
 - What do you think of Lockhart now?
 - What do you think of Dobby now?
 - Do you think Hagrid opened the Chamber?
+- What do you think the monster is, and why won't the spiders say its name?
