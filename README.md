@@ -15,6 +15,7 @@ vault/                        # the template vault: open it in Obsidian
 ├── Archive/                  # finished books, moved here from Books/
 ├── Daily/YYYY/MM/            # daily notes, where jots are captured
 ├── Templates/                # Book template
+├── Quick start.md            # set up the vault and read a first book
 ├── How to jot.md
 └── How to add and finish a book.md
 GLOSSARY.md
@@ -24,7 +25,7 @@ Design decisions are tracked on the map, [Inkling Reading MVP design spec](https
 
 ## Using the vault
 
-`vault/` is a template with generic example content. Real reading discussions go in a separate private vault (in iCloud, not in git). Copy files from `vault/` into the private vault as the template improves.
+`vault/` is a template with generic example content. Real reading discussions go in a separate private vault (in iCloud, not in git). Copy files from `vault/` into the private vault as the template improves. Answers live only in daily notes, so replacing a book note with a newer copy loses nothing. New here? Start with [vault/Quick start.md](<vault/Quick start.md>).
 
 ## Privacy
 

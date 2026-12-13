@@ -5,7 +5,7 @@
 1. In `Books/`, create a note named `<title>`. If the book needs other files (images, longer discussion notes), put the note and those files in a folder `Books/<title>/` instead.
 2. Insert the **Book** template. Fill in `author`; `started` is set to today.
 3. Choose four to six themes for this book. Give each a tag and a short name, add it as a row in the theme table, as a column in the grid, and as a section under Questions.
-4. As you read, add questions under their theme, starting with the chapter they are safe after (**Ch 7**), and tick that chapter's row in the grid. Aim for at least one question per chapter.
+4. After each chapter, set `progress` and the "Where we are" line to it. Add questions under their theme, starting with the chapter they are safe after (**ch7**), and tick that chapter's row in the grid. Aim for at least one question per chapter.
 
 ## Finish a book
 

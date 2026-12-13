@@ -1,6 +1,6 @@
 """Check a book note's grid and chapter coverage.
 
-Usage: python3 check_book.py "vault/Books/<title>.md"
+Usage: python3 check_book.py "<path to the book note>"
 Exits 1 and lists every problem found.
 """
 
@@ -16,12 +16,12 @@ def check(text: str) -> list[str]:
     if len(set(shorts.values())) != len(shorts):
         problems.append("short names are not unique")
 
-    cols = [c.strip() for c in re.search(r"^\| Ch \|(.+)\|$", text, re.M).group(1).split("|")]
+    cols = [c.strip() for c in re.search(r"^\| ch \|(.+)\|$", text, re.M).group(1).split("|")]
     if sorted(cols) != sorted(shorts.values()):
         problems.append(f"grid columns {cols} differ from theme short names {list(shorts.values())}")
 
     grid = {}
-    for ch, row in re.findall(r"^\| (\d+) \|(.+)\|$", text, re.M):
+    for ch, row in re.findall(r"^\| ch(\d+) \|(.+)\|$", text, re.M):
         cells = [c.strip() for c in row.split("|")]
         grid[int(ch)] = {cols[i] for i, c in enumerate(cells) if c == "✓"}
     grid = {ch: ticks for ch, ticks in grid.items() if ticks}
@@ -30,7 +30,7 @@ def check(text: str) -> list[str]:
     questions = text.split("## Questions", 1)[1].split("## Come back to these", 1)[0]
     for section in re.split(r"^### ", questions, flags=re.M)[1:]:
         tag = re.search(r"`#([\w-]+)`", section).group(1)
-        for ch in re.findall(r"^- \*\*Ch (\d+)\*\*", section, re.M):
+        for ch in re.findall(r"^- \*\*ch(\d+)\*\*", section, re.M):
             labels.setdefault(int(ch), set()).add(shorts.get(tag, f"#{tag}?"))
 
     if grid != labels:
