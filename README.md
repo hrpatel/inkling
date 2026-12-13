@@ -11,10 +11,10 @@ docs/
 vault/                        # the template vault: open it in Obsidian
 ├── Books/
 │   ├── Books.base            # books being read and books finished
-│   └── <title>/              # one folder per book: <title>.md and Questions.md
+│   └── <title>/              # one folder per book, holding <title>.md
 ├── Archive/                  # finished books, moved here from Books/
 ├── Daily/YYYY/MM/            # daily notes, where jots are captured
-├── Templates/                # Book and Questions templates
+├── Templates/                # Book template
 ├── How to jot.md
 └── How to add and finish a book.md
 GLOSSARY.md

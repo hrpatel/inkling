@@ -4,8 +4,8 @@
 
 1. Create the folder `Books/<title>/`.
 2. In it, create a note named `<title>` and insert the **Book** template. Fill in `author`; `started` is set to today.
-3. In the same folder, create a note named `Questions` and insert the **Questions** template. Set `book` to `"[[<title>]]"`.
-4. Choose four to six themes for this book. Add each one as a row in the book note's theme table and as a section in `Questions`, each with its own tag.
+3. Choose four to six themes for this book. Give each a tag and a short name, add it as a row in the theme table, as a column in the grid, and as a section under Questions.
+4. As you read, add questions under their theme, starting with the chapter they are safe after (**Ch 7**), and tick that chapter's row in the grid. Aim for at least one question per chapter.
 
 ## Finish a book
 
