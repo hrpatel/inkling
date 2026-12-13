@@ -8,7 +8,7 @@ progress: 0
 
 # {{title}}
 
-Where we are: chapter 0. To record a discussion, see [[How to jot]].
+Where we are: ch0. To record a discussion, see [[How to jot]].
 
 ## Themes
 
@@ -17,7 +17,7 @@ Where we are: chapter 0. To record a discussion, see [[How to jot]].
 
 ## Grid
 
-| Ch | Short | Short |
+| ch | Short | Short |
 |---|---|---|
 
 ## Questions
@@ -25,10 +25,10 @@ Where we are: chapter 0. To record a discussion, see [[How to jot]].
 ### Theme `#tag`
 
 - Question not tied to a chapter
-- **Ch N** Question
+- **chN** Question
 
 ## Come back to these
 
-Ask these again every few chapters. Record each answer with the date.
+Ask these again every few chapters, and jot each answer in that day's daily note.
 
 - 
