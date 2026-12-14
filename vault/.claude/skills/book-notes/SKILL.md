@@ -38,4 +38,4 @@ The **spoiler line** is the note's `progress` chapter. Everything in the note st
 
 ## Check
 
-Run `python3 .claude/skills/book-notes/check_book.py "<path to the note>"`. Done when it prints `ok`: the grid matches the question labels, every chapter up to the spoiler line has a question, and none goes past it.
+Run `python3 .claude/skills/book-notes/check_book.py "<path to the note>"`. Done when it prints `ok`.
