@@ -8,14 +8,14 @@ Inkling is an Obsidian vault for reading a book with a child and keeping what yo
 2. Download this repo from GitHub (**Code → Download ZIP**) and copy its `vault` folder to where your notes will live. Rename it to anything you like. It will hold your family's conversations, so keep it private: not in git, not in a shared folder.
 3. To use it on an iPhone, put the folder in iCloud Drive inside the **Obsidian** folder. On the Mac, right-click that Obsidian folder and choose **Keep Downloaded**, because Obsidian can't read files iCloud has offloaded.
 4. In Obsidian, choose **Open folder as vault** and pick the folder. On the phone, open it from the vault list.
-5. In **Settings → Core plugins**, check that **Daily notes**, **Templates** and **Bases** are on. The vault already points them at `Daily/` and `Templates/`.
+5. In **Settings → Core plugins**, check that **Daily notes**, **Templates** and **Bases** are on.
 6. Delete the example jots in `Daily/`. Keep [[Chamber of Secrets]] as a model until your first book note is done, then delete it, unless that's the book you're reading.
 
 ## 2. Add your first book
 
 Follow "Add a book" in [[How to add and finish a book]]. In short: create a note in `Books/`, insert the **Book** template, choose four to six themes, and write a question or two for each chapter you've already read.
 
-If you use Claude Code with this repo, you can instead say "add <title>, we're on chapter 3". The `book-notes` skill writes the note in the repo's `vault/`, and you copy it into your vault.
+If you use Claude Code, open it in your vault folder and say "add <title>, we're on chapter 3". The `book-notes` skill writes the note.
 
 ## 3. Read and talk
 
