@@ -15,7 +15,7 @@ Inkling is an Obsidian vault for reading a book with a child and keeping what yo
 
 Follow "Add a book" in [[How to add and finish a book]]. In short: create a note in `Books/`, insert the **Book** template, choose four to six themes, and write a question or two for each chapter you've already read.
 
-If you use Claude Code with this repo, you can instead say "add <title>, we're on chapter 3". The `book-notes` skill writes the note in the repo's `vault/`, and you copy it into your vault.
+If you use Claude Code, open it in your vault folder and say "add <title>, we're on chapter 3". The `book-notes` skill in the vault's hidden `.claude` folder writes the note.
 
 ## 3. Read and talk
 

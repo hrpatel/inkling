@@ -9,6 +9,8 @@ docs/
 ├── vision.md                 # identity, principles, definition of success
 └── reference/anki.md         # Anki note design and existing card HTML/CSS
 vault/                        # the template vault: open it in Obsidian
+├── CLAUDE.md                 # vault guide for Claude Code
+├── .claude/skills/book-notes/ # skill to add and advance book notes
 ├── Books/
 │   ├── Books.base            # books being read and books finished
 │   └── <title>.md            # one note per book; a folder only if it needs other files
