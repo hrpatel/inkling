@@ -2,7 +2,8 @@
 # Copy the template vault into a private vault.
 #
 # Usage: scripts/sync-vault.sh [-y] [vault path]
-#   vault path  defaults to the path in .vault-path at the repo root (git ignores it)
+#   vault path  defaults to the path in .vault-path at the repo root (git ignores it);
+#               a path passed in is saved there when the file doesn't exist yet
 #   -y          copy without asking, after showing the preview
 #
 # Copies everything in vault/ except Daily/, .obsidian/ and .gitkeep files.
@@ -28,6 +29,10 @@ fi
 if [[ ! -d $dest/.obsidian ]]; then
   echo "Not an Obsidian vault (no .obsidian folder): $dest" >&2
   exit 1
+fi
+if [[ -n ${1:-} && ! -f $repo/.vault-path ]]; then
+  echo "$dest" > "$repo/.vault-path"
+  echo "Saved the vault path to .vault-path. Next time you can run the script without it."
 fi
 
 excludes=(--exclude 'Daily/' --exclude '.obsidian/' --exclude '.gitkeep' --exclude '.DS_Store')
