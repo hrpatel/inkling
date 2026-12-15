@@ -4,3 +4,4 @@ vault/.obsidian/cache
 vault/.trash/
 .DS_Store
 .vault-path
+.backups/
