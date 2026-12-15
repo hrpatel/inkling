@@ -1,6 +1,8 @@
 ---
 type: book
 author:
+series:
+series_number:
 started: {{date}}
 finished:
 progress: 0
@@ -9,6 +11,12 @@ progress: 0
 # {{title}}
 
 Where we are: ch0. To record a discussion, see [[How to jot]].
+
+## Before you start
+
+Ask these on the first night, and again when you finish: what changed?
+
+- What do you think this book will be about?
 
 ## Themes
 
