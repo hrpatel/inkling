@@ -6,7 +6,7 @@ Design decisions are tracked on the map, [Inkling Reading MVP design spec](https
 
 ## Using the vault
 
-`vault/` is a template with generic example content. Real reading discussions go in a separate private vault (in iCloud, not in git). Copy files from `vault/` into the private vault as the template improves. Answers live only in daily notes, so replacing a book note with a newer copy loses nothing. New here? Start with [vault/Quick start.md](<vault/Quick start.md>).
+`vault/` is a template with generic example content. Real reading discussions go in a separate private vault (in iCloud, not in git). Copy files from `vault/` into the private vault as the template improves: `scripts/sync-vault.sh` previews and copies them (put the private vault's path in `.vault-path`, which git ignores, or pass it). Answers live only in daily notes, so replacing a book note with a newer copy loses nothing. New here? Start with [vault/Quick start.md](<vault/Quick start.md>).
 
 ## Privacy
 
