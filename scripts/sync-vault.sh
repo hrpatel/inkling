@@ -1,19 +1,34 @@
 #!/usr/bin/env bash
-# Copy the template vault into a private vault.
+# Copy the template vault's framework into a private vault.
 #
 # Usage: scripts/sync-vault.sh [-y] [vault path]
 #   vault path  defaults to the path in .vault-path at the repo root (git ignores it);
 #               a path passed in is saved there when the file doesn't exist yet
 #   -y          copy without asking, after showing the preview
 #
-# Copies everything in vault/ except Daily/, .obsidian/ and .gitkeep files.
-# Skips book notes already in the private vault's Archive/. Overwrites changed
-# files and never deletes. Lists files in the private Templates/ and Books/ that
-# the template no longer has, so you can delete them yourself.
+# Framework is every file in vault/ that is_framework accepts; daily notes,
+# book notes and Archive/ belong to the private vault and are never touched.
+# Source is the working copy (tracked and untracked files, minus what git ignores).
+# Previews new files and diffs replaced ones, then asks. Before replacing a file,
+# saves the vault's copy to .backups/<timestamp>/ (git ignores it). Never deletes;
+# lists framework files that git history shows were dropped from the template.
 set -euo pipefail
 
-repo="$(cd "$(dirname "$0")/.." && pwd)"
+repo="$(cd "$(dirname "$0")/.." && pwd -P)"
 src="$repo/vault"
+
+# The one place scope is defined. $1 is a path relative to the vault root.
+is_framework() {
+  case "$1" in
+    Daily/* | Archive/* | .trash/* | *.gitkeep | *.DS_Store) return 1 ;;
+    Books/*/*) return 1 ;;
+    Books/*.base) return 0 ;;
+    Books/*) return 1 ;;
+    .obsidian/daily-notes.json | .obsidian/templates.json) return 0 ;;
+    .obsidian/*) return 1 ;;
+  esac
+  return 0
+}
 
 yes=false
 if [[ ${1:-} == -y ]]; then yes=true; shift; fi
@@ -30,30 +45,39 @@ if [[ ! -d $dest/.obsidian ]]; then
   echo "Not an Obsidian vault (no .obsidian folder): $dest" >&2
   exit 1
 fi
+dest="$(cd "$dest" && pwd -P)"
+if [[ $dest/ == "$repo"/* ]]; then
+  echo "The vault is inside this repo; pass the private vault instead: $dest" >&2
+  exit 1
+fi
 if [[ -n ${1:-} && ! -f $repo/.vault-path ]]; then
   echo "$dest" > "$repo/.vault-path"
   echo "Saved the vault path to .vault-path. Next time you can run the script without it."
 fi
 
-excludes=(--exclude 'Daily/' --exclude '.obsidian/' --exclude '.gitkeep' --exclude '.DS_Store')
-if [[ -d $dest/Archive ]]; then
-  while IFS= read -r -d '' f; do
-    name="$(basename "$f" .md)"
-    excludes+=(--exclude "/Books/$name.md" --exclude "/Books/$name/")
-  done < <(find "$dest/Archive" -name '*.md' -print0)
-fi
+new=()
+replace=()
+while IFS= read -r -d '' path; do
+  rel="${path#vault/}"
+  [[ -f $src/$rel ]] && is_framework "$rel" || continue
+  if [[ ! -e $dest/$rel ]]; then
+    new+=("$rel")
+  elif ! cmp -s "$src/$rel" "$dest/$rel"; then
+    replace+=("$rel")
+  fi
+done < <(git -C "$repo" ls-files -z -co --exclude-standard -- vault/)
 
-changes="$(rsync -a --checksum --dry-run --itemize-changes "${excludes[@]}" "$src/" "$dest/" | grep '^>f' || true)"
-
-if [[ -z $changes ]]; then
+if (( ${#new[@]} + ${#replace[@]} == 0 )); then
   echo "Already up to date."
 else
   echo "To copy into $dest:"
-  while IFS= read -r line; do
-    flags="${line%% *}"
-    file="${line#* }"
-    if [[ $flags == *+++* ]]; then echo "  new      $file"; else echo "  replace  $file"; fi
-  done <<< "$changes"
+  for rel in ${new[@]+"${new[@]}"}; do echo "  new      $rel"; done
+  for rel in ${replace[@]+"${replace[@]}"}; do echo "  replace  $rel"; done
+  for rel in ${replace[@]+"${replace[@]}"}; do
+    echo
+    diff -u -L "vault/$rel" -L "template/$rel" "$dest/$rel" "$src/$rel" || true
+  done
+  echo
 
   if ! $yes; then
     read -r -p "Copy these? [y/N] " answer || answer=""
@@ -62,19 +86,31 @@ else
       exit 0
     fi
   fi
-  rsync -a --checksum "${excludes[@]}" "$src/" "$dest/"
+
+  if (( ${#replace[@]} )); then
+    backup=".backups/$(date +%Y-%m-%d-%H%M%S)"
+    mkdir -p "$repo/.backups"
+    [[ -f $repo/.backups/.gitignore ]] || echo '*' > "$repo/.backups/.gitignore"
+    for rel in "${replace[@]}"; do
+      mkdir -p "$(dirname "$repo/$backup/$rel")"
+      cp -p "$dest/$rel" "$repo/$backup/$rel"
+    done
+  fi
+  for rel in ${new[@]+"${new[@]}"} ${replace[@]+"${replace[@]}"}; do
+    mkdir -p "$(dirname "$dest/$rel")"
+    cp -p "$src/$rel" "$dest/$rel"
+  done
   echo "Copied."
+  if (( ${#replace[@]} )); then echo "Old copies of replaced files are in $backup/"; fi
 fi
 
-leftovers=()
-for dir in Templates Books; do
-  [[ -d $dest/$dir ]] || continue
-  while IFS= read -r -d '' f; do
-    rel="${f#"$dest"/}"
-    [[ -e $src/$rel ]] || leftovers+=("$rel")
-  done < <(find "$dest/$dir" -type f ! -name '.DS_Store' -print0)
-done
-if (( ${#leftovers[@]} )); then
-  echo "In your vault but not in the template (delete in Obsidian if no longer needed):"
-  printf '  %s\n' "${leftovers[@]}"
+stale=()
+while IFS= read -r -d '' path; do
+  rel="${path#vault/}"
+  [[ -n $rel && ! -e $src/$rel && -e $dest/$rel ]] && is_framework "$rel" || continue
+  stale+=("$rel")
+done < <(git -C "$repo" log --no-renames --diff-filter=D -z --name-only --format= -- vault/ | sort -zu)
+if (( ${#stale[@]} )); then
+  echo "Dropped from the template but still in your vault (delete in Obsidian if no longer needed):"
+  printf '  %s\n' "${stale[@]}"
 fi
