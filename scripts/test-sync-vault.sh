@@ -96,6 +96,10 @@ check "the backup folder ignores itself" has "$repo/.backups/.gitignore" "*"
 check "git sees no backup files" [ -z "$(git -C "$repo" status --porcelain -- .backups)" ]
 
 echo "Deleted example"
+put "$dest/Books/Example.md" "example book"
+sync -y
+rm "$dest/Books/Example.md"
+sync -y
 check "a deleted example book stays deleted" [ ! -e "$dest/Books/Example.md" ]
 sync -y
 check "a second run is up to date" has "$tmp/out" "Already up to date."

@@ -75,7 +75,7 @@ else
   for rel in ${replace[@]+"${replace[@]}"}; do echo "  replace  $rel"; done
   for rel in ${replace[@]+"${replace[@]}"}; do
     echo
-    diff -u -L "vault/$rel" -L "template/$rel" "$dest/$rel" "$src/$rel" || true
+    diff -u -L "private/$rel" -L "template/$rel" "$dest/$rel" "$src/$rel" || true
   done
   echo
 
@@ -101,7 +101,7 @@ else
     cp -p "$src/$rel" "$dest/$rel"
   done
   echo "Copied."
-  if (( ${#replace[@]} )); then echo "Old copies of replaced files are in $backup/"; fi
+  if (( ${#replace[@]} )); then echo "Old copies of replaced files are in $repo/$backup/"; fi
 fi
 
 stale=()
